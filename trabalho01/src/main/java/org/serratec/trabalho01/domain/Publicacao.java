@@ -1,0 +1,29 @@
+package org.serratec.trabalho01.domain;
+
+import jakarta.persistence.Embeddable;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+import java.time.LocalDate;
+
+@Embeddable
+public class Publicacao {
+
+    @NotBlank(message = "O autor não pode estar vazio")
+    @Size(max = 25, message = "O nome do autor não pode ter mais que 25 caracteres")
+    private String autor;
+
+    private LocalDate dataPublicacao;
+
+    private String editora;
+
+    // Getters e Setters
+    public String getAutor() { return autor; }
+    public void setAutor(String autor) { this.autor = autor; }
+
+    public LocalDate getDataPublicacao() { return dataPublicacao; }
+    public void setDataPublicacao(LocalDate dataPublicacao) { this.dataPublicacao = dataPublicacao; }
+
+    public String getEditora() { return editora; }
+    public void setEditora(String editora) { this.editora = editora; }
+}
